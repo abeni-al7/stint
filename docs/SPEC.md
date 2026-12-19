@@ -9,7 +9,7 @@ The person who writes the rota for a clinic, a kitchen or a support desk juggles
 Given the people, the shifts, how many are needed and the working rules, Stint does one of two things:
 
 1. It fills in a rota that keeps every rule, then evens out nights, weekends and wishes.
-2. It proves that no rota exists, shows the smallest set of facts that clash, and lists the smallest single changes that make a rota possible. Each change has been solved before it is shown.
+2. It proves that no rota exists, says why, and lists small changes that make a rota possible. The reason is either a short list of facts that clash or a count, such as 40 shifts needed and 36 possible. Each change has been solved before it is shown.
 
 The planner can fix any cell by hand (this person works this shift, or is off) and solve again around it.
 
@@ -26,15 +26,19 @@ The planner can fix any cell by hand (this person works this shift, or is off) a
 
 - The rota as a grid, people by days, with hours, nights and weekends per person.
 - How even it is, and which wishes were not met.
-- When impossible: the clash, in sentences, marked on the grid, and changes that resolve it.
+- When impossible: the reason in sentences, marked on the grid, and changes that resolve it.
 - A CSV file, a printable page and a share link.
 
 ## What must be true
 
 - A rota that is shown keeps every rule. A separate checker, which shares no code with the solver, says so before it is shown.
 - "Impossible" is a proof, not a timeout. If the time limit is reached, the page says that it does not know.
-- The clash is minimal: leaving out any one fact in it makes the rest possible.
+- A listed clash has nothing to spare: leaving out any one fact in it makes the rest possible. If there was no time to make sure, the page does not claim it. A shortage is explained by its count instead.
 - Solving runs in a worker and can be stopped.
+
+## Reading messages
+
+Staff send their leave as messages. The planner can paste them and have Gemini, with the planner's own key, propose which days to mark. A proposal is dropped unless it names a listed person, a date in the rota and words that stand in the messages. Nothing is marked until the planner has ticked it.
 
 ## Out of scope
 
