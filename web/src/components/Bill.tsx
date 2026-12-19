@@ -27,6 +27,15 @@ export function Bill({ plan, rota, marks, onPlan }: Props) {
     setAt(([r, d]) => [Math.min(r, rows - 1), Math.min(d, days.length - 1)])
   }, [rows, days.length])
 
+  // On a narrow screen the clash can lie outside the part that shows.
+  useEffect(() => {
+    const box = body.current!.parentElement!
+    const marked = [...box.querySelectorAll<HTMLElement>('.day.is-clash')].map((c) => c.offsetLeft)
+    const names = box.querySelector<HTMLElement>('.name')!.offsetWidth
+    const left = Math.min(...marked)
+    if (marked.length && (left < box.scrollLeft + names || left + 44 > box.scrollLeft + box.clientWidth)) box.scrollLeft = left - names
+  }, [marks])
+
   const cellAt = (r: number, d: number) => body.current?.querySelector<HTMLElement>(`[data-at="${r} ${d}"]`)
   const move = (r: number, d: number) => {
     const to: [number, number] = [Math.max(0, Math.min(rows - 1, r)), Math.max(0, Math.min(days.length - 1, d))]

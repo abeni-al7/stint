@@ -27,10 +27,14 @@ export function App() {
   const [patience, setPatience] = useState(1)
   const [menu, setMenu] = useState(false)
   const [note, setNote] = useState('')
+  const [link, setLink] = useState('')
   const previous = useRef<Rota | undefined>(first.rota ?? undefined)
   const file = useRef<HTMLInputElement>(null)
   const { copied, copy } = useCopied()
-  const solved = useSolver(plan, kept, patience, previous)
+  // The title has no bearing on the answer, so changing it does not start the solver.
+  const key = JSON.stringify({ ...plan, title: '' })
+  const problem = useMemo(() => JSON.parse(key) as Plan, [key])
+  const solved = useSolver(problem, kept, patience, previous)
 
   const shown = useRef<Shared>(first)
 
@@ -40,6 +44,7 @@ export function App() {
     setCurrent(next)
     setPatience(1)
     setNote('')
+    setLink('')
   }, [])
   const change = useCallback((next: Plan) => show({ plan: next, rota: null }), [show])
 
@@ -54,14 +59,14 @@ export function App() {
 
   const { result } = solved
   // A row or a column may have gone since the last answer, so the old rota is shown only while it still fits.
-  const same = solved.plan === plan
+  const same = solved.plan === problem
   const fits = solved.plan !== null && solved.plan.people.length === plan.people.length && solved.plan.weeks === plan.weeks && solved.plan.shifts.length === plan.shifts.length
   const rota = result?.kind === 'rota' && fits ? result.rota : null
-  const marks = useMemo(() => (same && result?.kind === 'clash' ? marksOf(plan, result.facts, result.count) : null), [plan, same, result])
+  const marks = useMemo(() => (fits && (same || solved.busy) && result?.kind === 'clash' ? marksOf(solved.plan!, result.facts, result.count) : null), [solved.plan, solved.busy, same, fits, result])
 
   useEffect(() => {
     shown.current = { plan, rota: same ? rota : null }
-    if (same && !solved.busy) save({ plan, rota })
+    save({ plan, rota: same && !solved.busy ? rota : null })
   }, [plan, rota, same, solved.busy])
 
   const undo = () => {
@@ -71,16 +76,18 @@ export function App() {
     setCurrent(last)
     setPatience(1)
   }
+  const toVerdict = () => document.getElementById('verdict-h')?.focus()
   const use = (r: Remedy) => {
     previous.current = r.rota
-    change(r.plan)
-    document.getElementById('verdict-h')?.scrollIntoView({ block: 'center' })
+    change({ ...r.plan, title: plan.title })
+    toVerdict()
   }
   const share = async () => {
     try {
       const link = `${location.origin}/#${await toFragment({ plan, rota: same ? rota : null })}`
-      copy(link)
-      setNote('The link is copied. It holds the whole plan, names included, so send it only to people who may see them.')
+      const done = await copy(link)
+      setLink(done ? '' : link)
+      setNote(`${done ? 'The link is copied.' : 'The browser did not allow copying. Copy the link from here.'} It holds the whole plan, names included, so send it only to people who may see them.`)
     } catch (e) {
       setNote((e as Error).message)
     }
@@ -105,7 +112,7 @@ export function App() {
           Stint
         </a>
         <div className="title">
-          <TextInput label="Title of this rota" value={plan.title || 'Untitled rota'} onChange={(title) => change({ ...plan, title })} />
+          <TextInput label="Title of this rota" value={plan.title || 'Untitled rota'} onChange={(title) => show({ plan: { ...plan, title }, rota: kept })} />
         </div>
         <nav aria-label="Rota actions">
           <div
@@ -172,11 +179,23 @@ export function App() {
       </header>
       <main>
         {note && (
-          <p className="note" role="status">
-            {note}
-          </p>
+          <div className="note" role="status">
+            <p>{note}</p>
+            {link && <input type="text" readOnly aria-label="Link to this rota" value={link} autoFocus onFocus={(e) => e.target.select()} />}
+          </div>
         )}
-        <Verdict solved={same ? solved : { ...solved, result: null }} onStop={solved.stop} onLonger={() => setPatience((n) => n * 4)} onUse={use} />
+        <Verdict
+          solved={solved}
+          stale={!same}
+          rotaShown={rota !== null}
+          onStop={() => {
+            solved.stop()
+            toVerdict()
+          }}
+          onRetry={solved.retry}
+          onLonger={() => setPatience((n) => n * 4)}
+          onUse={use}
+        />
         <Bill plan={plan} rota={rota} marks={marks} onPlan={change} />
         <Setup plan={plan} onPlan={change} />
       </main>

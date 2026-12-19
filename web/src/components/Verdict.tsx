@@ -3,34 +3,49 @@ import type { Solved } from '../lib/useSolver.ts'
 
 interface Props {
   solved: Solved
+  /** The answer is for the plan as it was before the last change. */
+  stale: boolean
+  rotaShown: boolean
   onStop: () => void
+  onRetry: () => void
   onLonger: () => void
   onUse: (r: Remedy) => void
 }
 
 const HEAD: Record<Result['kind'], string> = { rota: 'This rota keeps every rule', clash: 'No rota can keep all of this', unknown: 'Not settled in the time allowed' }
 
-/** The answer in one sentence, then what it rests on. */
-export function Verdict({ solved, onStop, onLonger, onUse }: Props) {
-  const { result, plan, busy, failed } = solved
-  const searching = busy && result?.kind !== 'clash'
+/** The answer in one sentence, then what it rests on. While a change is solved the last answer stays in place, so the page does not jump. */
+export function Verdict({ solved, stale, rotaShown, onStop, onRetry, onLonger, onUse }: Props) {
+  const { result, plan, busy, stopped, failed } = solved
+  const open = result === null || stale
+  const trying = busy && (open || result.kind === 'unknown')
+  const head = failed ? 'The solver stopped' : trying ? 'Looking for a rota' : open ? 'Stopped before an answer' : HEAD[result.kind]
+  const doing = open ? 'Working' : { rota: 'Evening it out', clash: 'Looking for changes', unknown: 'Trying for longer' }[result.kind]
   return (
-    <section className={`verdict${result?.kind === 'clash' ? ' is-clash' : ''}`} aria-labelledby="verdict-h">
+    <section className={`verdict${result?.kind === 'clash' && !open ? ' is-clash' : ''}`} aria-labelledby="verdict-h" aria-busy={trying}>
       <div className="verdict-line">
-        <h1 id="verdict-h" aria-live="polite">
-          {failed ? 'The solver stopped' : !result ? 'Looking for a rota' : HEAD[result.kind]}
+        <h1 id="verdict-h" tabIndex={-1} aria-live="polite">
+          {head}
         </h1>
         {busy && (
           <p className="busy" role="status">
-            {searching ? (result ? 'Evening it out' : 'Working') : 'Looking for changes'}
+            {doing}
             <button type="button" className="link" onClick={onStop}>
               Stop
             </button>
           </p>
         )}
       </div>
-      {failed && <p>Change something to start it again. {failed}</p>}
-      {result?.kind === 'unknown' && (
+      {!busy && (failed || open) && (
+        <p>
+          {failed && `It ended with an error: ${failed} `}
+          {rotaShown && 'The rota below is from before your last change. '}
+          <button type="button" className="link" onClick={onRetry}>
+            Start again
+          </button>
+        </p>
+      )}
+      {result?.kind === 'unknown' && !busy && !open && (
         <p>
           Stint found neither a rota nor a proof that there is none.{' '}
           <button type="button" className="link" onClick={onLonger}>
@@ -38,33 +53,57 @@ export function Verdict({ solved, onStop, onLonger, onUse }: Props) {
           </button>
         </p>
       )}
-      {result?.kind === 'rota' && <Evenness result={result} busy={busy} />}
-      {result?.kind === 'clash' && plan && <Clash plan={plan} result={result} busy={busy} onUse={onUse} />}
+      {result?.kind === 'rota' && (busy || !open) && <Evenness result={result} busy={busy} stopped={stopped} onRetry={onRetry} />}
+      {result?.kind === 'clash' && plan && (busy || !open) && <Clash plan={plan} result={result} busy={busy} stopped={stopped} stale={stale} onUse={onUse} onRetry={onRetry} />}
     </section>
   )
 }
 
-function Evenness({ result: { quality: q }, busy }: { result: Extract<Result, { kind: 'rota' }>; busy: boolean }) {
-  const shared = [
-    { name: 'Nights', off: q.nights },
-    { name: 'Weekends worked', off: q.weekends },
-  ].flatMap((x) => (x.off === null ? [] : [{ name: x.name, off: Math.max(1, Math.ceil(x.off)) }]))
-  const level = shared.length > 1 && shared.every((x) => x.off === shared[0]!.off)
-  const parts = [
-    q.wishes === 0 ? 'Every wish for a day off is met.' : `${q.wishes} ${q.wishes === 1 ? 'wish' : 'wishes'} for a day off could not be met${q.wishesLeast && !busy ? ', and no rota meets more' : ''}.`,
-    ...(level ? [`Nights and weekends are shared by hours: everyone is within ${shared[0]!.off} of their fair share.`] : shared.map((x) => `${x.name}: everyone is within ${x.off} of their fair share.`)),
-  ]
+interface EvennessProps {
+  result: Extract<Result, { kind: 'rota' }>
+  busy: boolean
+  stopped: boolean
+  onRetry: () => void
+}
+
+function Evenness({ result: { quality: q }, busy, stopped, onRetry }: EvennessProps) {
+  const done = !busy && !stopped
+  const apart = (off: number, one: string) => {
+    const n = Math.max(1, Math.ceil(off))
+    return `${n} ${one}${n === 1 ? '' : 's'}`
+  }
+  const shared = [...(q.nights === null ? [] : [{ name: 'Nights', off: apart(q.nights, 'night') }]), ...(q.weekends === null ? [] : [{ name: 'Weekends', off: apart(q.weekends, 'weekend') }])]
+  const names = shared.map((x, i) => (i ? x.name.toLowerCase() : x.name)).join(' and ')
   return (
     <p className="even">
-      {parts.filter(Boolean).join(' ')}
-      {!q.settled && !busy && ' A more even one may exist; the time ran out.'}
+      {q.wishes === 0 ? 'Every wish for a day off is met.' : `${q.wishes} ${q.wishes === 1 ? 'wish' : 'wishes'} for a day off could not be met${q.wishesLeast && done ? ', and no rota meets more' : ''}.`}
+      {shared.length > 0 && ` ${names} are shared out by each person's hours: nobody is more than ${shared.map((x) => x.off).join(' or ')} away from a fair share.`}
+      {!q.settled && done && ' A more even one may exist; the time ran out.'}
+      {stopped && (
+        <>
+          {' You stopped before it was evened out. '}
+          <button type="button" className="link" onClick={onRetry}>
+            Keep going
+          </button>
+        </>
+      )}
     </p>
   )
 }
 
 const SHOWN = 12
 
-function Clash({ plan, result, busy, onUse }: { plan: Plan; result: Extract<Result, { kind: 'clash' }>; busy: boolean; onUse: (r: Remedy) => void }) {
+interface ClashProps {
+  plan: Plan
+  result: Extract<Result, { kind: 'clash' }>
+  busy: boolean
+  stopped: boolean
+  stale: boolean
+  onUse: (r: Remedy) => void
+  onRetry: () => void
+}
+
+function Clash({ plan, result, busy, stopped, stale, onUse, onRetry }: ClashProps) {
   const { count, facts, minimal, remedies, complete } = result
   return (
     <div className="clash">
@@ -88,7 +127,7 @@ function Clash({ plan, result, busy, onUse }: { plan: Plan; result: Extract<Resu
             {whoHas(plan, facts).map((text) => (
               <p key={text}>{text}</p>
             ))}
-            <p className="hint">{minimal ? (facts.length === 1 ? 'This alone cannot be kept.' : 'These cannot all be true. Without any one of them, the rest can.') : 'These cannot all be true together.'}</p>
+            <p className="hint">{minimal ? (facts.length === 1 ? 'This alone cannot be kept.' : 'These cannot all be kept. Changing any one of them settles this clash.') : 'These cannot all be kept together.'}</p>
           </>
         )}
       </div>
@@ -99,7 +138,7 @@ function Clash({ plan, result, busy, onUse }: { plan: Plan; result: Extract<Resu
             {remedies.map((r, i) => (
               <li key={i}>
                 <span>{editsText(plan, r.changes)}</span>
-                <button type="button" className="btn" aria-label={`Use this change: ${editsText(plan, r.changes)}`} onClick={() => onUse(r)}>
+                <button type="button" className="btn" disabled={stale} aria-label={`Use this change: ${editsText(plan, r.changes)}`} onClick={() => onUse(r)}>
                   Use this
                 </button>
               </li>
@@ -107,8 +146,17 @@ function Clash({ plan, result, busy, onUse }: { plan: Plan; result: Extract<Resu
           </ul>
         )}
         <p className="hint">
-          {remedies.length > 0 ? 'Each of these has been solved and checked.' : busy ? 'Trying changes one by one.' : 'No single change or pair that was tried is enough. Lower the cover or ease a rule, and look again.'}
-          {!busy && !complete && ' There was no time to try every change.'}
+          {remedies.length > 0 ? 'Each of these has been solved and checked.' : busy ? 'Trying changes one by one.' : stopped ? '' : 'No single change or pair that was tried is enough. Lower the cover or ease a rule, and look again.'}
+          {stopped ? (
+            <>
+              {' You stopped the search for changes. '}
+              <button type="button" className="link" onClick={onRetry}>
+                Keep looking
+              </button>
+            </>
+          ) : (
+            !busy && !complete && ' There was no time to try every change.'
+          )}
         </p>
       </div>
     </div>

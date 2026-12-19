@@ -5,6 +5,8 @@
   --sheet-2: #f1f5f6;
   --rule: #b4c1c6;
   --rule-2: #d8e0e3;
+  /* Leave. Dark enough to read as a mark, not as a line. */
+  --hatch: #6f828b;
 
   --ink: #10202b;
   --ink-2: #3d4f5a;

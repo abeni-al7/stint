@@ -4,8 +4,8 @@ import type { Plan } from '@stint/core'
  * Each shift flies its own flag. Like signal flags they differ in how they are divided, so they can be told apart
  * without colour and on a black and white print. Night shifts take the dark ones.
  */
-const DAY = ['halves', 'band', 'diagonal', 'cross', 'border', 'quarters'] as const
-const NIGHT = ['square', 'stripe', 'corner', 'quarters', 'cross', 'border'] as const
+const DAY = ['halves', 'band', 'diagonal', 'cross', 'saltire', 'quarters'] as const
+const NIGHT = ['square', 'stripe', 'corner', 'quarters', 'cross', 'saltire'] as const
 export type Pattern = (typeof DAY)[number] | (typeof NIGHT)[number]
 
 export function patternsOf(p: Plan): Pattern[] {
@@ -26,7 +26,7 @@ const ART: Record<Pattern, [string, string][]> = {
   band: [[Y, 'M0 0h24v16H0z'], [B, 'M0 5h24v6H0z']],
   diagonal: [[Y, 'M0 0h24v16H0z'], [B, 'M0 16L24 0v16z']],
   cross: [[W, 'M0 0h24v16H0z'], [B, 'M9 0h6v16H9zM0 5h24v6H0z']],
-  border: [[B, 'M0 0h24v16H0z'], [W, 'M6 4h12v8H6z']],
+  saltire: [[B, 'M0 0h24v16H0z'], [W, 'M0 0h4l20 13.3V16h-4L0 2.7zM24 0h-4L0 13.3V16h4L24 2.7z']],
   quarters: [[W, 'M0 0h24v16H0z'], [B, 'M0 0h12v8H0zM12 8h12v8H12z']],
   square: [[B, 'M0 0h24v16H0z'], [Y, 'M8 4.5h8v7H8z']],
   stripe: [[B, 'M0 0h24v16H0z'], [Y, 'M8 0h3v16H8zM13 0h3v16h-3z']],

@@ -7,6 +7,8 @@ export interface Solved {
   result: Result | null
   plan: Plan | null
   busy: boolean
+  /** The planner ended the search, so nothing may be claimed about what it had not tried yet. */
+  stopped: boolean
   failed: string
 }
 
@@ -16,18 +18,19 @@ const PAUSE = 350
  * Solves the plan in a worker shortly after it stops changing. A new plan ends the work on the old one.
  * A rota that came with the plan is shown as it is, if it keeps the rules.
  */
-export function useSolver(plan: Plan, kept: Rota | null, patience: number, previous: { current: Rota | undefined }): Solved & { stop: () => void } {
-  const [state, setState] = useState<Solved>({ result: null, plan: null, busy: true, failed: '' })
+export function useSolver(plan: Plan, kept: Rota | null, patience: number, previous: { current: Rota | undefined }): Solved & { stop: () => void; retry: () => void } {
+  const [state, setState] = useState<Solved>({ result: null, plan: null, busy: true, stopped: false, failed: '' })
+  const [run, setRun] = useState(0)
   const end = useRef(() => {})
 
   useEffect(() => {
     const result = kept && measure(plan, kept)
     if (result) {
       previous.current = result.rota
-      setState({ result, plan, busy: false, failed: '' })
+      setState({ result, plan, busy: false, stopped: false, failed: '' })
       return
     }
-    setState((s) => ({ ...s, busy: true, failed: '' }))
+    setState((s) => ({ ...s, busy: true, stopped: false, failed: '' }))
     let worker: Worker | null = null
     const timer = setTimeout(() => {
       const w = new Worker(new URL('../worker.ts', import.meta.url), { type: 'module' })
@@ -35,7 +38,7 @@ export function useSolver(plan: Plan, kept: Rota | null, patience: number, previ
       w.onmessage = (e: MessageEvent<{ result: Result; done: boolean }>) => {
         const { result, done } = e.data
         if (result.kind === 'rota') previous.current = result.rota
-        setState({ result, plan, busy: !done, failed: '' })
+        setState({ result, plan, busy: !done, stopped: false, failed: '' })
         if (done) w.terminate()
       }
       w.onerror = (e) => {
@@ -50,13 +53,14 @@ export function useSolver(plan: Plan, kept: Rota | null, patience: number, previ
       worker?.terminate()
     }
     return () => end.current()
-  }, [plan, kept, patience, previous])
+  }, [plan, kept, patience, previous, run])
 
   return {
     ...state,
     stop: () => {
       end.current()
-      setState((s) => ({ ...s, busy: false }))
+      setState((s) => ({ ...s, busy: false, stopped: true }))
     },
+    retry: () => setRun((n) => n + 1),
   }
 }

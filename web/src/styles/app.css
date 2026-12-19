@@ -105,7 +105,7 @@ textarea {
 }
 
 .link {
-  padding: var(--s-2);
+  padding: var(--s-2) 0;
   margin: calc(-1 * var(--s-2)) 0;
   border: 0;
   background: none;
@@ -171,6 +171,13 @@ input[aria-invalid] {
   opacity: 1;
 }
 
+.range {
+  display: block;
+  color: var(--red);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
 .field {
   display: grid;
   align-content: end;
@@ -184,7 +191,7 @@ input[aria-invalid] {
 .fields {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: start;
   gap: var(--s-4) var(--s-5);
 }
 
@@ -288,6 +295,8 @@ main {
 }
 
 .note {
+  display: grid;
+  gap: var(--s-2);
   padding: var(--s-3) var(--s-4);
   border: 1px solid var(--ink);
   background: var(--sheet);
@@ -319,6 +328,8 @@ main {
 }
 
 .busy {
+  display: inline-flex;
+  gap: var(--s-3);
   color: var(--ink-2);
 }
 
@@ -432,7 +443,9 @@ main {
 }
 
 .bill-scroll {
+  position: relative;
   overflow-x: auto;
+  scroll-padding-left: 150px;
 }
 
 .bill table {
@@ -544,7 +557,7 @@ main {
 /* Leave is hatched, a wish is an open ring, a fixed cell has a folded corner. Shape first, as with the flags. */
 .bill .is-away,
 .swatch.is-away {
-  background: repeating-linear-gradient(135deg, var(--rule) 0 2px, var(--sheet) 2px 7px);
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, var(--sheet) 2px 7px);
 }
 
 .bill .is-wish::before,
@@ -692,6 +705,10 @@ main {
   outline-offset: -4px;
 }
 
+.tabs [aria-selected='true']:focus-visible {
+  outline-color: var(--yellow);
+}
+
 .tabs [aria-selected='true'] {
   background: var(--ink);
   color: var(--sheet);
@@ -739,7 +756,7 @@ main {
 }
 
 .list input[type='time'] {
-  width: 7.5rem;
+  width: 9rem;
 }
 
 .list select {
@@ -869,6 +886,10 @@ footer p {
     width: 44px;
   }
 
+  .bill-scroll {
+    scroll-padding-left: 112px;
+  }
+
   .bill .name {
     width: 112px;
     padding-left: var(--s-2);
@@ -877,5 +898,57 @@ footer p {
   .remedies li {
     flex-wrap: wrap;
     gap: var(--s-2);
+  }
+}
+
+/* On a phone each person is a block and not a row, so that nothing is out of sight. */
+@media (max-width: 640px) {
+  .people,
+  .people tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .people thead {
+    display: none;
+  }
+
+  .people tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr var(--control);
+    gap: var(--s-2);
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .people td {
+    padding: 0;
+  }
+
+  .people td[data-label]::before {
+    content: attr(data-label);
+  }
+
+  .people .who {
+    grid-column: 1 / 3;
+  }
+
+  .people .gone {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .people .skills,
+  .people .own {
+    grid-column: 1 / -1;
+  }
+
+  .people .own:empty {
+    display: none;
+  }
+
+  .people input[type='text'],
+  .people input[type='number'] {
+    width: 100%;
   }
 }

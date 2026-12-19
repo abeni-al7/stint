@@ -36,6 +36,10 @@ it('says who has the skill that a clash is about', () => {
   expect(whoHas(plan, needs)).toEqual(['Only Edwin has the skill "charge nurse".'])
   expect(whoHas({ ...plan, people: plan.people.slice(1) }, needs)).toEqual(['Nobody has the skill "charge nurse".'])
   expect(whoHas(plan, [])).toEqual([])
+  const ward = EXAMPLES[0]!.plan
+  const christmas = factsOf(ward).filter((f) => (f.k === 'skill' || f.k === 'away') && f.day === 4)
+  expect(whoHas(ward, christmas)).toEqual(['5 people have the skill "charge nurse": Amara, Bjorn, Chidi, Dalia and Edwin. On Fri 25 Dec only Bjorn and Dalia can work. That is 2 for 3 places.'])
+  expect(whoHas(ward, factsOf(ward))[0]).not.toContain('That is')
 })
 
 describe('solving', () => {

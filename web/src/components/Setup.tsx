@@ -1,5 +1,5 @@
 import { Plus, X } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { LIMITS, dayName, lengthOf, type Plan, type Rules } from '@stint/core'
 import { addPerson, addShift, clock, minutesOf, mondayOf, removePerson, removeShift, setNeed, setPerson, setRule, setShift, setWeeks, skillsOf } from '../lib/edit.ts'
 import { Flag, patternsOf } from './Flag.tsx'
@@ -51,6 +51,14 @@ export function Setup({ plan, onPlan }: Props) {
   )
 }
 
+/** Removing a row takes its button away. Focus goes to the one that took its place, or to the button that adds. */
+function focusNext(e: MouseEvent<HTMLButtonElement>) {
+  const panel = document.getElementById('setup-panel')!
+  const all = () => [...panel.querySelectorAll<HTMLButtonElement>('[data-remove]:not(:disabled)')]
+  const at = all().indexOf(e.currentTarget)
+  setTimeout(() => (all()[at] ?? all().at(-1) ?? panel.querySelector<HTMLButtonElement>('.btn'))?.focus())
+}
+
 const OWN: Record<keyof Rules, (n: number) => string> = {
   rest: (n) => `${n} hours of rest`,
   daysInRow: (n) => `${n} days in a row`,
@@ -65,7 +73,7 @@ function People({ plan, onPlan }: Props) {
     <>
       <p className="hint">Mark leave and wishes on the rota itself: choose a person's day. Separate skills with commas.</p>
       <div className="scroll">
-        <table className="list">
+        <table className="list people">
           <thead>
             <tr>
               <th scope="col">Name</th>
@@ -81,26 +89,28 @@ function People({ plan, onPlan }: Props) {
           <tbody>
             {plan.people.map((x, i) => (
               <tr key={x.id}>
-                <td>
+                <td className="who">
                   <TextInput label={`Name of person ${i + 1}`} value={x.name} onChange={(name) => onPlan(setPerson(plan, i, { name }))} />
                 </td>
-                <td>
+                <td className="skills" data-label="Skills">
                   <TextInput label={`Skills of ${x.name}`} blank value={x.skills.join(', ')} onChange={(v) => splitSkills(v).join() !== x.skills.join() && onPlan(setPerson(plan, i, { skills: splitSkills(v) }))} />
                 </td>
-                <td>
+                <td data-label="Least hours a week">
                   <NumberInput hideLabel label={`Least hours for ${x.name}`} value={x.minHours} min={0} max={LIMITS.hours} step={0.5} onChange={(minHours) => onPlan(setPerson(plan, i, { minHours }))} />
                 </td>
-                <td>
+                <td data-label="Most hours a week">
                   <NumberInput hideLabel label={`Most hours for ${x.name}`} value={x.maxHours} min={0} max={LIMITS.hours} step={0.5} onChange={(maxHours) => onPlan(setPerson(plan, i, { maxHours }))} />
                 </td>
-                <td>
+                <td className="own">
                   {(Object.keys(x.rules ?? {}) as (keyof Rules)[]).map((k) => (
                     <span key={k} className="chip">
                       {OWN[k](x.rules![k]!)}
                       <button
                         type="button"
+                        data-remove
                         aria-label={`Remove the rule "${OWN[k](x.rules![k]!)}" for ${x.name}`}
-                        onClick={() => {
+                        onClick={(e) => {
+                          focusNext(e)
                           const { [k]: _, ...rules } = x.rules!
                           onPlan(setPerson(plan, i, { rules: Object.keys(rules).length ? rules : undefined }))
                         }}
@@ -110,8 +120,18 @@ function People({ plan, onPlan }: Props) {
                     </span>
                   ))}
                 </td>
-                <td>
-                  <button type="button" className="icon" aria-label={`Remove ${x.name}`} disabled={plan.people.length === 1} onClick={() => onPlan(removePerson(plan, i))}>
+                <td className="gone">
+                  <button
+                    type="button"
+                    className="icon"
+                    data-remove
+                    aria-label={`Remove ${x.name}`}
+                    disabled={plan.people.length === 1}
+                    onClick={(e) => {
+                      focusNext(e)
+                      onPlan(removePerson(plan, i))
+                    }}
+                  >
                     <X size={18} aria-hidden="true" />
                   </button>
                 </td>
@@ -199,7 +219,17 @@ function Shifts({ plan, onPlan }: Props) {
                     </select>
                   </td>
                   <td>
-                    <button type="button" className="icon" aria-label={`Remove ${s.name}`} disabled={plan.shifts.length === 1} onClick={() => onPlan(removeShift(plan, i))}>
+                    <button
+                      type="button"
+                      className="icon"
+                      data-remove
+                      aria-label={`Remove ${s.name}`}
+                      disabled={plan.shifts.length === 1}
+                      onClick={(e) => {
+                        focusNext(e)
+                        onPlan(removeShift(plan, i))
+                      }}
+                    >
                       <X size={18} aria-hidden="true" />
                     </button>
                   </td>
@@ -219,7 +249,15 @@ function Shifts({ plan, onPlan }: Props) {
             {plan.changes.map((c) => (
               <li key={`${c.day} ${c.shift}`} className="chip">
                 {plan.shifts.find((s) => s.id === c.shift)!.name}, {dayName(plan, c.day)}: {[c.count === undefined ? '' : `${c.count} people`, c.skilled === undefined ? '' : `${c.skilled} skilled`].filter(Boolean).join(', ')}
-                <button type="button" aria-label={`Remove the change for ${dayName(plan, c.day)}`} onClick={() => onPlan({ ...plan, changes: plan.changes.filter((x) => x !== c) })}>
+                <button
+                  type="button"
+                  data-remove
+                  aria-label={`Remove the change for ${dayName(plan, c.day)}`}
+                  onClick={(e) => {
+                    focusNext(e)
+                    onPlan({ ...plan, changes: plan.changes.filter((x) => x !== c) })
+                  }}
+                >
                   <X size={14} aria-hidden="true" />
                 </button>
               </li>

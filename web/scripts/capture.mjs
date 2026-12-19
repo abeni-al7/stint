@@ -73,6 +73,19 @@ await Promise.all([
     await m.locator('tbody tr').nth(2).locator('.day').nth(3).click()
     await shot(m, 'mobile-menu')
   })(),
+  (async () => {
+    const s = await page(1440, 900)
+    await s.locator('.bill tbody tr').nth(5).locator('.day').nth(2).click()
+    await s.getByRole('button', { name: 'Away', exact: true }).click()
+    await s.waitForTimeout(100)
+    await shot(s, 'desktop-solving')
+    await s.getByRole('button', { name: 'Stop' }).click()
+    await shot(s, 'desktop-stopped')
+    await s.getByRole('tab', { name: 'Dates and rules' }).click()
+    await s.getByLabel('Weeks', { exact: true }).fill('9')
+    await part(s, '.setup', 'desktop-range')
+  })(),
+  (async () => shot(await page(390, 844, '/?e=support'), 'mobile-support', full))(),
 ])
 
 await browser.close()

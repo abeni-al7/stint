@@ -32,7 +32,7 @@ export function factText(p: Plan, f: Fact): string {
     case 'cap':
       return f.count === 0 ? `${shift} is not needed on ${dayName(p, f.day)}` : `${shift} on ${dayName(p, f.day)} has room for only ${f.count}`
     case 'skill':
-      return `${shift} on ${dayName(p, f.day)} needs ${plural(f.count, 'person', 'people')} (${f.skill})`
+      return `${shift} on ${dayName(p, f.day)} needs ${f.skill}: at least ${f.count} of its ${plural(needOn(p, f.day, f.shift).count, 'person', 'people')}`
     case 'max':
       return `${name} works at most ${hours(f.hours)} in ${weekOf(p, f.week)}`
     case 'min':
@@ -121,12 +121,19 @@ export function shiftCodes(p: Plan): string[] {
 
 const list = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`)
 
-/** Who could fill the skilled places in a clash. */
+/** Who could fill the skilled places in a clash, with the sum when it all happens on one day. */
 export function whoHas(p: Plan, facts: readonly Fact[]): string[] {
-  const skills = [...new Set(facts.flatMap((f) => (f.k === 'skill' ? [f.skill] : [])))]
-  return skills.map((skill) => {
-    const names = p.people.filter((x) => x.skills.includes(skill)).map((x) => x.name)
-    if (names.length < 2) return names.length ? `Only ${names[0]} has the skill "${skill}".` : `Nobody has the skill "${skill}".`
-    return `Only ${list(names)} have the skill "${skill}".`
+  const asked = facts.filter((f) => f.k === 'skill')
+  return [...new Set(asked.map((f) => f.skill))].map((skill) => {
+    const who = p.people.flatMap((x, i) => (x.skills.includes(skill) ? [i] : []))
+    const names = (people: number[]) => list(people.map((i) => p.people[i]!.name))
+    if (who.length < 2) return who.length ? `Only ${names(who)} has the skill "${skill}".` : `Nobody has the skill "${skill}".`
+    const all = `${who.length} people have the skill "${skill}": ${names(who)}.`
+    const day = asked[0]!.day
+    const simple = facts.every((f) => (f.k === 'skill' && f.skill === skill && f.day === day) || (f.k === 'away' && f.day === day))
+    if (!simple) return all
+    const free = who.filter((i) => !facts.some((f) => f.k === 'away' && f.person === i))
+    const places = asked.reduce((n, f) => n + f.count, 0)
+    return `${all} On ${dayName(p, day)} ${free.length ? `only ${names(free)} can work` : 'none of them can work'}. That is ${free.length} for ${plural(places, 'place')}.`
   })
 }
