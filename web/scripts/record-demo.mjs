@@ -44,7 +44,7 @@ await pause(3200)
 // A desk with too few people: the reason is a count.
 await page.getByRole('button', { name: 'Examples' }).click()
 await pause(1000)
-await page.getByRole('button', { name: /^Support desk/ }).click()
+await page.getByRole('button', { name: /^A support desk/ }).click()
 await page.locator('.remedies li').nth(1).waitFor({ timeout: 30000 })
 await pause(3800)
 

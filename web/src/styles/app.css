@@ -87,6 +87,7 @@ textarea {
 }
 
 .btn:hover:not(:disabled) {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--sheet);
 }
@@ -289,7 +290,7 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
-  max-width: 1680px;
+  max-width: var(--page);
   margin: 0 auto;
   padding: var(--s-5);
 }
@@ -445,7 +446,7 @@ main {
 .bill-scroll {
   position: relative;
   overflow-x: auto;
-  scroll-padding-left: 150px;
+  scroll-padding-left: var(--names);
 }
 
 .bill table {
@@ -486,7 +487,7 @@ main {
   position: sticky;
   z-index: 2;
   left: 0;
-  width: 150px;
+  width: var(--names);
   padding: 2px var(--s-2) 2px var(--s-4);
   border-right: 1px solid var(--ink);
   background: var(--sheet);
@@ -533,8 +534,8 @@ main {
   cursor: pointer;
 }
 
-.bill tbody .day:hover,
-.bill tfoot .day:hover {
+.bill tbody .day:hover:not(.is-clash),
+.bill tfoot .day:hover:not(.is-clash) {
   box-shadow: inset 0 0 0 2px var(--ink);
 }
 
@@ -840,7 +841,7 @@ main {
 }
 
 footer {
-  max-width: 1680px;
+  max-width: var(--page);
   margin: 0 auto;
   padding: 0 var(--s-5) var(--s-6);
   color: var(--ink-2);
@@ -886,12 +887,11 @@ footer p {
     width: 44px;
   }
 
-  .bill-scroll {
-    scroll-padding-left: 112px;
+  .bill {
+    --names: 112px;
   }
 
   .bill .name {
-    width: 112px;
     padding-left: var(--s-2);
   }
 

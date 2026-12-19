@@ -30,6 +30,31 @@ it('measures a finished rota as the solver does, and refuses one that breaks a r
   expect(measure(plan, r.rota.map((row) => row.map(() => null)))).toBeNull()
 })
 
+it('keeps most of an earlier rota when one cell is fixed', () => {
+  const plan = EXAMPLES.find((e) => e.id === 'cafe')!.plan
+  const before = solve(plan)
+  if (before.kind !== 'rota') throw new Error(before.kind)
+  for (const [person, day] of [[7, 4], [3, 1], [1, 8], [6, 2]] as const) {
+    const was = before.rota[person]![day]!
+    const pinned = { ...plan, pins: [{ person: plan.people[person]!.id, day, shift: was === null ? plan.shifts[0]!.id : null }] }
+    const after = solve(pinned, () => {}, undefined, { rota: before.rota, seen: true })
+    if (after.kind !== 'rota') throw new Error(after.kind)
+    const changed = after.rota.flatMap((row, i) => row.filter((s, d) => s !== before.rota[i]![d])).length
+    expect(changed).toBeGreaterThan(0)
+    expect(changed).toBeLessThan(20)
+  }
+})
+
+it('evens out a change that was solved quickly', () => {
+  const ward = EXAMPLES[0]!.plan
+  const clash = solve(ward, () => {}, { answer: 8000, even: 1, remedies: 3000 })
+  if (clash.kind !== 'clash') throw new Error(clash.kind)
+  const { plan, rota } = clash.remedies.at(-1)!
+  const draft = solve(plan, () => {}, undefined, { rota, seen: false })
+  expect(draft).toMatchObject({ kind: 'rota', quality: { wishes: 0 } })
+  if (draft.kind === 'rota') expect(draft.quality.nights).toBeLessThan(1)
+})
+
 it('says who has the skill that a clash is about', () => {
   const plan = { ...EXAMPLES[0]!.plan, people: EXAMPLES[0]!.plan.people.slice(4, 7) }
   const needs = factsOf(plan).filter((f) => f.k === 'skill')

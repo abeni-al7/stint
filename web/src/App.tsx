@@ -1,6 +1,6 @@
 import { ChevronDown, Download, FolderOpen, Link2, Printer, Undo2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { EXAMPLES, fromFragment, readShared, toCsv, toFragment, type Plan, type Remedy, type Rota, type Shared } from '@stint/core'
+import { EXAMPLES, fromFragment, readShared, toCsv, toFragment, type Earlier, type Plan, type Remedy, type Shared } from '@stint/core'
 import { Bill } from './components/Bill.tsx'
 import { TextInput } from './components/NumberInput.tsx'
 import { Setup } from './components/Setup.tsx'
@@ -28,13 +28,13 @@ export function App() {
   const [menu, setMenu] = useState(false)
   const [note, setNote] = useState('')
   const [link, setLink] = useState('')
-  const previous = useRef<Rota | undefined>(first.rota ?? undefined)
+  const earlier = useRef<Earlier | undefined>(undefined)
   const file = useRef<HTMLInputElement>(null)
   const { copied, copy } = useCopied()
   // The title has no bearing on the answer, so changing it does not start the solver.
   const key = JSON.stringify({ ...plan, title: '' })
   const problem = useMemo(() => JSON.parse(key) as Plan, [key])
-  const solved = useSolver(problem, kept, patience, previous)
+  const solved = useSolver(problem, kept, patience, earlier)
 
   const shown = useRef<Shared>(first)
 
@@ -78,7 +78,7 @@ export function App() {
   }
   const toVerdict = () => document.getElementById('verdict-h')?.focus()
   const use = (r: Remedy) => {
-    previous.current = r.rota
+    earlier.current = { rota: r.rota, seen: false }
     change({ ...r.plan, title: plan.title })
     toVerdict()
   }
@@ -135,7 +135,7 @@ export function App() {
                       type="button"
                       onClick={() => {
                         setMenu(false)
-                        previous.current = undefined
+                        earlier.current = undefined
                         change(e.plan)
                       }}
                     >

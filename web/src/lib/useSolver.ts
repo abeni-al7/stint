@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { DEFAULT_LIMITS, measure, type Plan, type Result, type Rota } from '@stint/core'
+import { DEFAULT_LIMITS, measure, type Plan, type Result, type Earlier, type Rota } from '@stint/core'
 import type { Ask } from '../worker.ts'
 
 export interface Solved {
@@ -18,7 +18,7 @@ const PAUSE = 350
  * Solves the plan in a worker shortly after it stops changing. A new plan ends the work on the old one.
  * A rota that came with the plan is shown as it is, if it keeps the rules.
  */
-export function useSolver(plan: Plan, kept: Rota | null, patience: number, previous: { current: Rota | undefined }): Solved & { stop: () => void; retry: () => void } {
+export function useSolver(plan: Plan, kept: Rota | null, patience: number, earlier: { current: Earlier | undefined }): Solved & { stop: () => void; retry: () => void } {
   const [state, setState] = useState<Solved>({ result: null, plan: null, busy: true, stopped: false, failed: '' })
   const [run, setRun] = useState(0)
   const end = useRef(() => {})
@@ -26,7 +26,7 @@ export function useSolver(plan: Plan, kept: Rota | null, patience: number, previ
   useEffect(() => {
     const result = kept && measure(plan, kept)
     if (result) {
-      previous.current = result.rota
+      earlier.current = { rota: result.rota, seen: true }
       setState({ result, plan, busy: false, stopped: false, failed: '' })
       return
     }
@@ -37,7 +37,7 @@ export function useSolver(plan: Plan, kept: Rota | null, patience: number, previ
       worker = w
       w.onmessage = (e: MessageEvent<{ result: Result; done: boolean }>) => {
         const { result, done } = e.data
-        if (result.kind === 'rota') previous.current = result.rota
+        if (result.kind === 'rota') earlier.current = { rota: result.rota, seen: true }
         setState({ result, plan, busy: !done, stopped: false, failed: '' })
         if (done) w.terminate()
       }
@@ -46,14 +46,14 @@ export function useSolver(plan: Plan, kept: Rota | null, patience: number, previ
         w.terminate()
       }
       const limits = { ...DEFAULT_LIMITS, answer: DEFAULT_LIMITS.answer * patience, remedies: DEFAULT_LIMITS.remedies * patience }
-      w.postMessage({ plan, previous: previous.current, limits } satisfies Ask)
+      w.postMessage({ plan, earlier: earlier.current, limits } satisfies Ask)
     }, PAUSE)
     end.current = () => {
       clearTimeout(timer)
       worker?.terminate()
     }
     return () => end.current()
-  }, [plan, kept, patience, previous, run])
+  }, [plan, kept, patience, earlier, run])
 
   return {
     ...state,

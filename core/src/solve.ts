@@ -162,13 +162,62 @@ function shrink(q: Question, start: Fact[], stop: () => boolean): Clash {
   }
 }
 
+/** One literal per cell of an earlier rota, true while the cell is as it was. */
+function cellsOf(m: Model, rota: Rota): Lit[] {
+  return rota.flatMap((row, i) => row.flatMap((s, d) => (m.x[i]?.[d] ? [s === null ? -m.on[i]![d]! : m.x[i]![d]![s]!] : [])).filter((l) => l !== undefined))
+}
+
+/**
+ * Solves with few changes to an earlier rota. All its cells are held at first. Each contradiction names the cells in
+ * the way, and only those are let go. That frees more than needed, so once there is an answer they are taken back,
+ * half at a time, for as long as an answer remains.
+ */
+function closest(m: Model, fixed: readonly Lit[], stay: readonly Lit[], stop: () => boolean) {
+  let held = stay.slice()
+  for (;;) {
+    const r = m.solver.solve([...fixed, ...held], stop)
+    if (r.kind === 'sat') return takeBack(m, fixed, stay, r, stop)
+    if (r.kind === 'unknown') return r
+    const blamed = new Set(r.core)
+    const left = held.filter((l) => !blamed.has(l))
+    if (left.length === held.length) return r
+    held = left
+  }
+}
+
+function takeBack(m: Model, fixed: readonly Lit[], stay: readonly Lit[], found: { kind: 'sat'; model: (l: Lit) => boolean }, stop: () => boolean) {
+  let best = found
+  const kept = () => stay.filter((l) => best.model(l))
+  for (let size = stay.length - kept().length; size >= 1; size = size === 1 ? 0 : Math.ceil(size / 2)) {
+    const away = stay.filter((l) => !best.model(l))
+    for (let i = 0; i < away.length && !stop(); i += size) {
+      const back = away.slice(i, i + size).filter((l) => !best.model(l))
+      if (!back.length) continue
+      const own = until(TAKE_BACK)
+      const r = m.solver.solve([...fixed, ...kept(), ...back], () => own() || stop())
+      if (r.kind === 'sat') best = r
+    }
+  }
+  return best
+}
+
+const TAKE_BACK = 60
+
+/** An earlier rota. One that people have seen is held, so that little changes; a draft is only where to begin. */
+export interface Earlier {
+  rota: Rota
+  seen: boolean
+}
+
 /** Solves, reports the first answer at once, then improves it. The last report is the final one. */
-export function solve(plan: Plan, report: Progress = () => {}, limits: Limits = DEFAULT_LIMITS, previous?: Rota): Result {
+export function solve(plan: Plan, report: Progress = () => {}, limits: Limits = DEFAULT_LIMITS, earlier?: Earlier): Result {
   const q = new Question(plan)
-  if (previous) previous.forEach((row, i) => row.forEach((s, d) => q.model.x[i]?.[d]?.forEach((l, k) => q.model.solver.prefer(k === s ? l : -l))))
-  const first = decide(q, limits)
+  const cells = earlier ? cellsOf(q.model, earlier.rota) : []
+  const near = cells.length ? closest(q.model, q.model.switches, cells, until(limits.answer / 4)) : null
+  const stay = earlier?.seen ? cells : []
+  const first = near?.kind === 'sat' ? near : decide(q, limits)
   if (first.kind === 'unknown') return first
-  if (first.kind === 'sat') return even(q, first.model, until(limits.even), report)
+  if (first.kind === 'sat') return even(q, first.model, stay, until(limits.even), report)
 
   const order = new Map(q.all.map((f, i) => [f, i]))
   const clash = { ...first.clash, facts: first.clash.facts.slice().sort((a, b) => order.get(a)! - order.get(b)!) }
@@ -247,10 +296,12 @@ function quick(plan: Plan, stop: () => boolean): Rota | null {
   return check(plan, rota).length ? null : rota
 }
 
+/** How long to look for a fairer rota that also stays close to the earlier one. */
+const HOLD = 1500
+
 /** Wishes first, then nights, then weekends. Each aim is kept while the next is improved. */
-function even(q: Question, found: (l: Lit) => boolean, stop: () => boolean, report: Progress): Result {
+function even(q: Question, found: (l: Lit) => boolean, stay: readonly Lit[], stop: () => boolean, report: Progress): Result {
   const { model, plan } = q
-  const { solver } = model
   let best = found
   let keep = model.switches
   const quality: Quality = { wishes: 0, wishesLeast: true, nights: null, weekends: null, settled: true }
@@ -262,7 +313,9 @@ function even(q: Question, found: (l: Lit) => boolean, stop: () => boolean, repo
     return { ...measured, quality: { ...measured.quality, wishesLeast: quality.wishesLeast, settled: quality.settled } }
   }
   const tighten = (more: Lit[]): 'yes' | 'no' | 'late' => {
-    const r = solver.solve([...keep, ...more], stop)
+    const slice = until(HOLD)
+    const held = stay.length ? closest(model, [...keep, ...more], stay, () => slice() || stop()) : null
+    const r = held && held.kind !== 'unknown' ? held : model.solver.solve([...keep, ...more], stop)
     if (r.kind === 'sat') best = r.model
     return r.kind === 'sat' ? 'yes' : r.kind === 'unsat' ? 'no' : 'late'
   }
