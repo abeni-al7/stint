@@ -4,6 +4,8 @@ Stint writes a staff rota that keeps every rule you give it. When no such rota e
 
 Live: https://stint-rota.vercel.app
 
+![Stint demo](docs/media/stint-demo.gif)
+
 ## The problem
 
 Whoever plans the rota for a ward, a cafe or a support desk juggles cover, rest, contract hours and leave. When it does not work out, nobody can tell them why, and they may shuffle shifts for an hour without knowing that no arrangement exists.
