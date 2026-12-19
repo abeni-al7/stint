@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T02:15:33+00:00",
+  "title": "Design System: Stint",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Flag Blue",
+        "canonical": "#0b4ea2",
+        "oklch": "oklch(43.8% 0.150 258)",
+        "tonalRamp": [
+          "#000827",
+          "#002254",
+          "#003e89",
+          "#205fb4",
+          "#4381da",
+          "#68a6ff",
+          "#a8ccff",
+          "#e5efff"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Flag Yellow",
+        "canonical": "#f2b705",
+        "oklch": "oklch(81.1% 0.166 85)",
+        "tonalRamp": [
+          "#120900",
+          "#312200",
+          "#553e00",
+          "#7c5c00",
+          "#a47b03",
+          "#cf9c01",
+          "#f1c25a",
+          "#ffedc7"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Clash Red",
+        "canonical": "#c01f2e",
+        "oklch": "oklch(52.2% 0.193 23)",
+        "tonalRamp": [
+          "#210001",
+          "#4d0008",
+          "#800015",
+          "#b60d25",
+          "#de4147",
+          "#ff726f",
+          "#feb3ae",
+          "#fee9e7"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Bulkhead Grey",
+        "canonical": "#dfe6e8",
+        "oklch": "oklch(92.0% 0.008 217)",
+        "tonalRamp": [
+          "#090c0c",
+          "#212627",
+          "#3e4345",
+          "#5c6264",
+          "#7d8485",
+          "#a0a6a8",
+          "#c5cacc",
+          "#eceff0"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet, Shaded",
+        "canonical": "#f1f5f6",
+        "oklch": "oklch(96.7% 0.004 214)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232526",
+          "#404343",
+          "#5e6263",
+          "#7f8384",
+          "#a2a6a6",
+          "#c7cacb",
+          "#edefef"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#b4c1c6",
+        "oklch": "oklch(80.2% 0.016 223)",
+        "tonalRamp": [
+          "#070c0e",
+          "#1e272a",
+          "#394448",
+          "#586368",
+          "#788589",
+          "#9ba7ac",
+          "#c1cbcf",
+          "#eaeff2"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Faint Seam",
+        "canonical": "#d8e0e3",
+        "oklch": "oklch(90.1% 0.010 222)",
+        "tonalRamp": [
+          "#090c0d",
+          "#212628",
+          "#3d4346",
+          "#5c6365",
+          "#7c8486",
+          "#9fa6a9",
+          "#c4cacd",
+          "#eceff0"
+        ]
+      },
+      "hatch": {
+        "role": "neutral",
+        "displayName": "Hatch Grey",
+        "canonical": "#6f828b",
+        "oklch": "oklch(59.4% 0.026 228)",
+        "tonalRamp": [
+          "#050c10",
+          "#19272e",
+          "#34454d",
+          "#52646d",
+          "#73868f",
+          "#95a9b2",
+          "#bcccd4",
+          "#e8f0f4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10202b",
+        "oklch": "oklch(23.5% 0.030 240)",
+        "tonalRamp": [
+          "#050c12",
+          "#192730",
+          "#334551",
+          "#526471",
+          "#728593",
+          "#94a8b6",
+          "#bcccd8",
+          "#e8f0f6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink, Second",
+        "canonical": "#3d4f5a",
+        "oklch": "oklch(41.7% 0.029 235)",
+        "tonalRamp": [
+          "#050c11",
+          "#19272f",
+          "#334550",
+          "#526470",
+          "#728592",
+          "#94a8b5",
+          "#bbccd7",
+          "#e7f0f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict sentence only."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Stint\" beside its flag."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The dates of the bill, \"Why\", \"Changes that make a rota possible\"."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "The one sentence that explains a shortage by counting, at most 48ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Cell menu titles, small headings in setup, buttons, field labels, the selected tab."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, facts, changes, inputs, tabs; how even the rota is at 80ch, the footer at 85ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Hints at 75ch, the key of the bill; the column heads of the setup tables at 700."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The range under a number that is out of range, the length under a shift's name."
+      },
+      "grid": {
+        "displayName": "Grid",
+        "purpose": "Weekdays, totals, foot rows and their names."
+      },
+      "grid-strong": {
+        "displayName": "Grid Strong",
+        "purpose": "People, dates, shift letters, and any foot number that was changed or clashes."
+      },
+      "grid-note": {
+        "displayName": "Grid Note",
+        "purpose": "The skills under a name."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cell-hover",
+        "value": "inset 0 0 0 2px var(--ink)",
+        "purpose": "A day or foot cell under the pointer. A line, not elevation."
+      },
+      {
+        "name": "clash-ring",
+        "value": "inset 0 0 0 3px var(--red)",
+        "purpose": "A cell, name or foot number that is part of the clash. A line, not elevation."
+      }
+    ],
+    "patterns": [
+      {
+        "name": "away",
+        "value": "repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, var(--sheet) 2px 7px)",
+        "purpose": "Leave, over the whole cell and in its swatch."
+      },
+      {
+        "name": "wish",
+        "value": "8px ring, 2px var(--ink-2), 3px from the top left",
+        "purpose": "A day the person would like off."
+      },
+      {
+        "name": "fixed",
+        "value": "10px var(--ink) triangle, clip-path polygon(0 0, 100% 0, 100% 100%), top right",
+        "purpose": "A cell fixed by the planner."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hoist",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A flag and its letter rise 10px and are uncovered from the bottom where a duty changed. The only animation."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "no animation",
+        "purpose": "The hoist is defined only under prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "print",
+        "value": "print, landscape, 10mm margins"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Every ordinary action: the header, \"Use this\" beside a change, \"Add a person\".",
+      "html": "<div class=\"ds-row\"><button class=\"ds-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\"/></svg> Undo</button><button class=\"ds-btn\">Use this</button><button class=\"ds-btn\" disabled>Print</button></div>",
+      "css": ".ds-row{display:flex;flex-wrap:wrap;gap:8px}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--ink,#10202b);border-radius:0;background:var(--sheet,#ffffff);color:var(--ink,#10202b);font:700 1.0625rem/1.5 var(--sans,'Sofia Sans',system-ui,sans-serif);white-space:nowrap;cursor:pointer}.ds-btn:hover:not(:disabled){background:var(--ink,#10202b);color:var(--sheet,#ffffff)}.ds-btn:focus-visible{outline:3px solid var(--blue,#0b4ea2);outline-offset:2px}.ds-btn:disabled{border-color:var(--rule,#b4c1c6);background:transparent;color:var(--ink-2,#3d4f5a);cursor:not-allowed}"
+    },
+    {
+      "name": "Main Button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "The main action in Leave from messages.",
+      "html": "<button class=\"ds-btn ds-main\">Read the messages</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--ink,#10202b);border-radius:0;background:var(--sheet,#ffffff);color:var(--ink,#10202b);font:700 1.0625rem/1.5 var(--sans,'Sofia Sans',system-ui,sans-serif);white-space:nowrap;cursor:pointer}.ds-btn:hover:not(:disabled){background:var(--ink,#10202b);color:var(--sheet,#ffffff)}.ds-btn:focus-visible{outline:3px solid var(--blue,#0b4ea2);outline-offset:2px}.ds-btn:disabled{border-color:var(--rule,#b4c1c6);background:transparent;color:var(--ink-2,#3d4f5a);cursor:not-allowed}.ds-btn.ds-main:not(:disabled){border-color:var(--blue,#0b4ea2);background:var(--blue,#0b4ea2);color:var(--sheet,#ffffff)}.ds-btn.ds-main:hover:not(:disabled){background:var(--ink,#10202b)}"
+    },
+    {
+      "name": "Number Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A labelled number, and the same field when the number is out of range.",
+      "html": "<div class=\"ds-fields\"><label class=\"ds-field\"><span>Most days in a row</span><input type=\"number\" value=\"5\"></label><label class=\"ds-field\"><span>Hours of rest between shifts</span><input type=\"number\" value=\"60\" aria-invalid=\"true\"><small>From 0 to 48</small></label></div>",
+      "css": ".ds-fields{display:flex;flex-wrap:wrap;align-items:start;gap:16px 24px}.ds-field{display:grid;gap:4px;color:var(--ink,#10202b);font:400 1.0625rem/1.5 var(--sans,'Sofia Sans',system-ui,sans-serif)}.ds-field span{font-weight:700}.ds-field input{box-sizing:border-box;width:11rem;min-height:44px;padding:4px 8px;border:1px solid var(--ink-2,#3d4f5a);border-radius:0;background:var(--sheet,#ffffff);color:inherit;font:inherit;caret-color:var(--blue,#0b4ea2)}.ds-field input:focus-visible{outline:3px solid var(--blue,#0b4ea2);outline-offset:2px}.ds-field input[aria-invalid]{border:2px solid var(--red,#c01f2e)}.ds-field small{color:var(--red,#c01f2e);font-size:.9375rem}"
+    },
+    {
+      "name": "Setup Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "The tabs over setup; the selected one is ink.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">People</button><button role=\"tab\" aria-selected=\"false\">Shifts and cover</button><button role=\"tab\" aria-selected=\"false\">Dates and rules</button></div>",
+      "css": ".ds-tabs{display:flex;overflow-x:auto;border:1px solid var(--rule,#b4c1c6);border-bottom-color:var(--ink,#10202b);background:var(--sheet,#ffffff)}.ds-tabs button{flex:none;min-height:48px;padding:0 24px;border:0;border-right:1px solid var(--rule,#b4c1c6);border-radius:0;background:var(--sheet-2,#f1f5f6);color:var(--ink,#10202b);font:400 1.0625rem/1.5 var(--sans,'Sofia Sans',system-ui,sans-serif);cursor:pointer}.ds-tabs button:hover{text-decoration:underline;text-underline-offset:4px}.ds-tabs button:focus-visible{outline:3px solid var(--blue,#0b4ea2);outline-offset:-4px}.ds-tabs [aria-selected=true]{background:var(--ink,#10202b);color:var(--sheet,#ffffff);font-weight:700}.ds-tabs [aria-selected=true]:focus-visible{outline-color:var(--yellow,#f2b705)}"
+    },
+    {
+      "name": "Rule Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A person's own rule, or a date that differs from the usual week, with a button to remove it.",
+      "html": "<span class=\"ds-chip\">12 hours of rest<button aria-label=\"Remove the rule\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button></span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:4px;padding-left:8px;border:1px solid var(--rule,#b4c1c6);background:var(--sheet,#ffffff);color:var(--ink,#10202b);font:400 1.0625rem/1.5 var(--sans,'Sofia Sans',system-ui,sans-serif)}.ds-chip button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:0;background:none;color:inherit;cursor:pointer}.ds-chip button:hover{background:var(--ink,#10202b);color:var(--sheet,#ffffff)}.ds-chip button:focus-visible{outline:3px solid var(--blue,#0b4ea2);outline-offset:2px}"
+    },
+    {
+      "name": "The Flags",
+      "kind": "custom",
+      "refersTo": "flag",
+      "description": "The nine flags, in the order day shifts take them, then the three that night shifts start from.",
+      "html": "<div class=\"ds-flags\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-w\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 0h12v16H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-y\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 5h24v6H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-y\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 16L24 0v16z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-w\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M9 0h6v16H9zM0 5h24v6H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-b\" d=\"M0 0h24v16H0z\"/><path class=\"ds-w\" d=\"M0 0h4l20 13.3V16h-4L0 2.7zM24 0h-4L0 13.3V16h4L24 2.7z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-w\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 0h12v8H0zM12 8h12v8H12z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-b\" d=\"M0 0h24v16H0z\"/><path class=\"ds-y\" d=\"M8 4.5h8v7H8z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-b\" d=\"M0 0h24v16H0z\"/><path class=\"ds-y\" d=\"M8 0h3v16H8zM13 0h3v16h-3z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-b\" d=\"M0 0h24v16H0z\"/><path class=\"ds-y\" d=\"M0 0h12L0 8z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg></div>",
+      "css": ".ds-flags{display:flex;flex-wrap:wrap;gap:12px}.ds-flag{flex:none;display:block}.ds-b{fill:var(--blue,#0b4ea2)}.ds-y{fill:var(--yellow,#f2b705)}.ds-w{fill:var(--sheet,#ffffff)}.ds-e{fill:none;stroke:var(--ink,#10202b);stroke-width:1}"
+    },
+    {
+      "name": "The Bill",
+      "kind": "custom",
+      "refersTo": "bill-cell",
+      "description": "The signature: people by days, a flag and letter per shift, leave hatched, a wish ringed, a fixed cell with a folded corner. This sample shows a clash and shifts together so that every mark is seen.",
+      "html": "<div class=\"ds-bill\"><table role=\"grid\" aria-label=\"Rota\"><thead><tr><th scope=\"col\" class=\"ds-name\">Name</th><th scope=\"col\">Th<b>24</b></th><th scope=\"col\">Fr<b>25</b></th><th scope=\"col\" class=ds-we>Sa<b>26</b></th><th scope=\"col\" class=ds-we>Su<b>27</b></th></tr></thead><tbody><tr><th scope=\"row\" class=\"ds-name\">Amara<small>charge nurse</small></th><td role=\"gridcell\" tabindex=\"0\" class=\"ds-day \"><span class=\"ds-duty\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-b\" d=\"M0 0h24v16H0z\"/><path class=\"ds-y\" d=\"M8 4.5h8v7H8z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><span>N</span></span></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-away ds-clash\"></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-we ds-away\"></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-we ds-away\"></td></tr><tr><th scope=\"row\" class=\"ds-name\">Bjorn<small>charge nurse</small></th><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day \"><span class=\"ds-duty\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-y\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 5h24v6H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><span>L</span></span></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-pin\"><span class=\"ds-duty\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-w\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 0h12v16H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><span>E</span></span></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-we\"><span class=\"ds-duty\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-y\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 5h24v6H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><span>L</span></span></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-we\"></td></tr><tr><th scope=\"row\" class=\"ds-name\">Farah</th><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day \"><span class=\"ds-duty\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-w\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 0h12v16H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><span>E</span></span></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-wish\"></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-we\"><span class=\"ds-duty\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-b\" d=\"M0 0h24v16H0z\"/><path class=\"ds-y\" d=\"M8 4.5h8v7H8z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><span>N</span></span></td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-we\"><span class=\"ds-duty\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-b\" d=\"M0 0h24v16H0z\"/><path class=\"ds-y\" d=\"M8 4.5h8v7H8z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><span>N</span></span></td></tr></tbody><tfoot><tr><th scope=\"row\" class=\"ds-name\">Early needs</th><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day \">3</td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-clash\">3</td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-we ds-changed\">1</td><td role=\"gridcell\" tabindex=\"-1\" class=\"ds-day ds-we\">2</td></tr></tfoot></table></div>",
+      "css": ".ds-bill{border:1px solid var(--ink,#10202b);background:var(--sheet,#ffffff);color:var(--ink,#10202b)}.ds-bill table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font:400 1rem/1.2 var(--condensed,'Sofia Sans Condensed','Sofia Sans',system-ui,sans-serif);font-variant-numeric:tabular-nums}.ds-bill th,.ds-bill td{position:relative;box-sizing:border-box;height:46px;padding:2px;border-right:1px solid var(--rule-2,#d8e0e3);border-bottom:1px solid var(--rule-2,#d8e0e3);text-align:center;vertical-align:middle}.ds-bill thead th{border-bottom:1px solid var(--ink,#10202b);font-weight:400}.ds-bill b{display:block}.ds-bill .ds-name{width:112px;padding:2px 8px;border-right:1px solid var(--ink,#10202b);font-weight:700;text-align:left}.ds-name small{display:block;color:var(--ink-2,#3d4f5a);font-size:.875rem;font-weight:400}.ds-bill .ds-we{background:var(--sheet-2,#f1f5f6)}.ds-duty{display:grid;justify-items:center;font-weight:700;line-height:1.15}.ds-bill tfoot th,.ds-bill tfoot td{height:34px;border-top:1px solid var(--ink,#10202b)}.ds-bill tfoot .ds-name{font-weight:400}.ds-bill .ds-changed{font-weight:700;text-decoration:underline;text-underline-offset:3px}.ds-day{cursor:pointer}.ds-bill .ds-day:hover{box-shadow:inset 0 0 0 2px var(--ink,#10202b)}.ds-day:focus-visible{z-index:1;outline:3px solid var(--blue,#0b4ea2);outline-offset:-3px}.ds-bill .ds-day.ds-clash{box-shadow:inset 0 0 0 3px var(--red,#c01f2e)}.ds-bill tfoot .ds-clash{color:var(--red,#c01f2e);font-weight:700}.ds-bill .ds-away{background:repeating-linear-gradient(135deg,var(--hatch,#6f828b) 0 1.5px,var(--sheet,#ffffff) 2px 7px)}.ds-bill .ds-wish::before{content:'';position:absolute;top:3px;left:3px;box-sizing:border-box;width:8px;height:8px;border:2px solid var(--ink-2,#3d4f5a);border-radius:50%}.ds-bill .ds-pin::after{content:'';position:absolute;top:0;right:0;width:10px;height:10px;background:var(--ink,#10202b);clip-path:polygon(0 0,100% 0,100% 100%)}.ds-flag{flex:none;display:block}.ds-b{fill:var(--blue,#0b4ea2)}.ds-y{fill:var(--yellow,#f2b705)}.ds-w{fill:var(--sheet,#ffffff)}.ds-e{fill:none;stroke:var(--ink,#10202b);stroke-width:1}@media (prefers-reduced-motion:no-preference){.ds-duty{animation:ds-hoist 420ms cubic-bezier(0.16,1,0.3,1)}@keyframes ds-hoist{from{clip-path:inset(100% 0 0);transform:translateY(10px)}to{clip-path:inset(0);transform:none}}}"
+    },
+    {
+      "name": "Clash Box",
+      "kind": "card",
+      "refersTo": "clash-box",
+      "description": "Why no rota exists, beside the changes that have been solved.",
+      "html": "<div class=\"ds-verdict\"><h1>No rota can keep all of this</h1><div class=\"ds-clashbox\"><div><h2>Why</h2><ul><li>Amara is away on Fri 25 Dec</li><li>Chidi is away on Fri 25 Dec</li></ul><p>These cannot all be kept. Changing any one of them settles this clash.</p></div><div><h2>Changes that make a rota possible</h2><ul><li class=\"ds-fix\"><span>Add a person (charge nurse) for 20 hours a week</span><button class=\"ds-btn\">Use this</button></li></ul><p>Each of these has been solved and checked.</p></div></div></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--ink,#10202b);border-radius:0;background:var(--sheet,#ffffff);color:var(--ink,#10202b);font:700 1.0625rem/1.5 var(--sans,'Sofia Sans',system-ui,sans-serif);white-space:nowrap;cursor:pointer}.ds-btn:hover:not(:disabled){background:var(--ink,#10202b);color:var(--sheet,#ffffff)}.ds-btn:focus-visible{outline:3px solid var(--blue,#0b4ea2);outline-offset:2px}.ds-btn:disabled{border-color:var(--rule,#b4c1c6);background:transparent;color:var(--ink-2,#3d4f5a);cursor:not-allowed}.ds-verdict{display:grid;gap:12px;color:var(--ink,#10202b);font:400 1.0625rem/1.5 var(--sans,'Sofia Sans',system-ui,sans-serif)}.ds-verdict h1,.ds-verdict h2,.ds-verdict p,.ds-verdict ul{margin:0;padding:0;list-style:none}.ds-verdict h1{color:var(--red,#c01f2e);font-size:clamp(1.875rem,1.3rem + 2vw,2.875rem);font-weight:800;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}.ds-verdict h2{font-size:1.25rem;line-height:1.25}.ds-clashbox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:2px solid var(--red,#c01f2e);background:var(--sheet,#ffffff)}.ds-clashbox>div{display:grid;align-content:start;gap:12px;padding:16px 24px 24px}.ds-clashbox>div+div{border-left:1px solid var(--rule,#b4c1c6)}.ds-clashbox li{padding:4px 0;border-bottom:1px solid var(--rule-2,#d8e0e3)}.ds-clashbox .ds-fix{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}.ds-clashbox p{color:var(--ink-2,#3d4f5a);font-size:1rem}@media (max-width:900px){.ds-clashbox{grid-template-columns:minmax(0,1fr)}.ds-clashbox>div{padding-inline:16px}.ds-clashbox>div+div{border-top:1px solid var(--rule,#b4c1c6);border-left:0}.ds-clashbox .ds-fix{flex-wrap:wrap;gap:8px}}"
+    },
+    {
+      "name": "Cell Menu",
+      "kind": "custom",
+      "refersTo": "cell-menu",
+      "description": "Opens under a cell of the bill to fix a shift or mark leave; the choice in force is ink.",
+      "html": "<div class=\"ds-sheet\" role=\"dialog\" aria-label=\"Bjorn, Fri 25 Dec\"><h3>Bjorn, Fri 25 Dec</h3><div class=\"ds-choices\"><button aria-pressed=\"true\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-w\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 0h12v16H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><strong>E</strong> Fix to Early</button><button aria-pressed=\"false\"><svg class=\"ds-flag\" viewBox=\"0 0 24 16\" width=\"24\" height=\"16\" aria-hidden=\"true\"><path class=\"ds-y\" d=\"M0 0h24v16H0z\"/><path class=\"ds-b\" d=\"M0 5h24v6H0z\"/><path class=\"ds-e\" d=\"M.5.5h23v15H.5z\"/></svg><strong>L</strong> Fix to Late</button><button aria-pressed=\"false\"><span class=\"ds-sw ds-pin\"></span> Fix as off</button></div><div class=\"ds-choices\"><button aria-pressed=\"false\"><span class=\"ds-sw ds-away\"></span> Away</button><button aria-pressed=\"false\"><span class=\"ds-sw ds-wish\"></span> Would like it off</button></div></div>",
+      "css": ".ds-sheet{box-sizing:border-box;display:grid;gap:12px;width:264px;padding:12px;border:2px solid var(--ink,#10202b);background:var(--sheet,#ffffff);color:var(--ink,#10202b);font:400 1.0625rem/1.5 var(--sans,'Sofia Sans',system-ui,sans-serif)}.ds-sheet h3{margin:0;font-size:1.0625rem}.ds-choices{display:grid}.ds-choices+.ds-choices{padding-top:8px;border-top:1px solid var(--rule,#b4c1c6)}.ds-choices button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.ds-choices button:hover{background:var(--sheet-2,#f1f5f6)}.ds-choices button:focus-visible{outline:3px solid var(--blue,#0b4ea2);outline-offset:2px}.ds-choices button[aria-pressed=true]{background:var(--ink,#10202b);color:var(--sheet,#ffffff)}.ds-flag{flex:none;display:block}.ds-b{fill:var(--blue,#0b4ea2)}.ds-y{fill:var(--yellow,#f2b705)}.ds-w{fill:var(--sheet,#ffffff)}.ds-e{fill:none;stroke:var(--ink,#10202b);stroke-width:1}.ds-sw{position:relative;flex:none;box-sizing:border-box;width:24px;height:16px;border:1px solid var(--ink-2,#3d4f5a);background:var(--sheet,#ffffff)}.ds-sw.ds-away{background:repeating-linear-gradient(135deg,var(--hatch,#6f828b) 0 1.5px,var(--sheet,#ffffff) 2px 7px)}.ds-sw.ds-wish::before{content:'';position:absolute;top:3px;left:3px;box-sizing:border-box;width:8px;height:8px;border:2px solid var(--ink-2,#3d4f5a);border-radius:50%}.ds-sw.ds-pin::after{content:'';position:absolute;top:0;right:0;width:10px;height:10px;background:var(--ink,#10202b);clip-path:polygon(0 0,100% 0,100% 100%)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Watch Bill",
+    "overview": "On a merchant ship the watch bill is the sheet that says who stands which watch, and beside it is the flag locker, where every signal is told by how it is divided because colour fades at a distance. Stint is a watch bill whose watches are flags. Each shift flies its own, with its letter under it, so a person's row reads as a hoist. The grid runs across the full width, and everything else on the page serves it.\n\nThe world is the chart room by day: pale grey bulkhead paint, white sheets in thin seams, dark ink, and one heavy ink rule under the header instead of a band. Words are Sofia Sans; the grid is Sofia Sans Condensed. The page speaks in plain sentences to someone who writes a rota every few weeks and is not technical. It refuses the usual look of the category, pastel pills in a calendar.\n\nColour is scarce and has jobs. Blue and yellow are the flag colours; blue also marks the main action and focus. Red is for a clash, the facts that cannot all be kept. What the planner has entered by hand (leave, wishes, fixed cells) is drawn in grey and ink, by shape.",
+    "keyCharacteristics": [
+      "Pale grey ground, white sheets, 1px seams, square corners, and a 4px ink rule under the header.",
+      "The bill: a row per person, a column per day, a flag and its letter for each shift worked.",
+      "Flags in three colours, told apart by how they are divided, never by colour alone.",
+      "Three drawn marks: hatching for leave, an open ring for a wish, a folded corner for a fixed cell.",
+      "One sentence at display size as the answer, red when no rota exists.",
+      "A clash drawn twice: as sentences in a red frame, and as red outlines on the cells it names.",
+      "No shadows, no decorative gradients, no rounded boxes."
+    ],
+    "rules": [
+      {
+        "name": "The Red Is a Clash Rule",
+        "body": "On the bill and in the verdict, red means facts that cannot all be kept. Beyond that it marks only an entry that cannot be used. Away, over hours, unmet wishes and \"not settled in the time allowed\" are never red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flag Colours Rule",
+        "body": "Yellow is never a surface or a warning. Blue outside the flags means act here or you are here: the main button, focus, the caret, a ticked box.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black and White Rule",
+        "body": "Take the colour away and the page must still say everything. A shift has its shape and its letter, a mark has its form, a clash has its sentence and its outline.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Size Grid Rule",
+        "body": "Inside the bill rank comes from weight and rules, not size. Everything is 1rem condensed, except the skills under a name.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Cuts Rule",
+        "body": "Condensed belongs to the table of the bill. Its title and key, the menus that open from its cells, and every other table are Sofia Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Full Width Bill Rule",
+        "body": "Nothing sits beside the bill. Anything about one cell opens under that cell, and anything about the plan goes below.",
+        "section": "layout"
+      },
+      {
+        "name": "The Name Stays Rule",
+        "body": "The name column is in view at every width and scroll position.",
+        "section": "layout"
+      },
+      {
+        "name": "The Heavier Line Rule",
+        "body": "What lies on top has a heavier line, not a shadow: 1px for seams and sheets, 2px for what opens over them.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Division Rule",
+        "body": "A new flag must differ from the others in how it is divided. The same division in other colours is the same flag.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Shape First Rule",
+        "body": "A new mark on the bill gets its own form and its own place in the cell before it gets a colour.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do give every shift a flag with its own division and its letter beside or under it.",
+      "Do say a clash in a sentence wherever it is also drawn in red.",
+      "Do keep hatching for leave, the ring for a wish and the folded corner for a fixed cell, wherever they appear.",
+      "Do rank things in the grid by weight and line, at one size.",
+      "Do mark what is chosen with ink and white text.",
+      "Do keep controls at least 44px tall and corners square.",
+      "Do check a change to the bill on a black and white print."
+    ],
+    "donts": [
+      "Don't show shifts as coloured pills or tinted cells.",
+      "Don't use red for leave, an unmet wish, or a search that ran out of time.",
+      "Don't use yellow as a background, a highlight or a warning; it is for flags, text selection and focus on ink.",
+      "Don't make one of the changes under a clash look recommended.",
+      "Don't add shadows, rounded boxes or gradients; the hatching is a mark, and the inset rings on cells are lines.",
+      "Don't animate anything but a flag going up.",
+      "Don't put a dark band behind the header; its weight is the 4px rule."
+    ]
+  }
+}
