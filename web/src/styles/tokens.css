@@ -1,0 +1,30 @@
+:root {
+  /* The chart room by day: grey bulkhead paint, white sheets, ink. */
+  --ground: #dfe6e8;
+  --sheet: #ffffff;
+  --sheet-2: #f1f5f6;
+  --rule: #b4c1c6;
+  --rule-2: #d8e0e3;
+
+  --ink: #10202b;
+  --ink-2: #3d4f5a;
+
+  /* Flag colours. They belong to the flags, the main action and focus. */
+  --blue: #0b4ea2;
+  --yellow: #f2b705;
+
+  /* Red is only for a clash, and for an entry that cannot be used. */
+  --red: #c01f2e;
+  --red-tint: #fbe9ea;
+
+  --sans: 'Sofia Sans', system-ui, sans-serif;
+  --condensed: 'Sofia Sans Condensed', 'Sofia Sans', system-ui, sans-serif;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --control: 44px;
+}

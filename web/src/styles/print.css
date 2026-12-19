@@ -1,0 +1,52 @@
+/* Only the bill is printed, on one landscape sheet. Flags keep their shapes when the printer has no colour. */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: none;
+  }
+
+  .top nav,
+  .wordmark,
+  .note,
+  .verdict,
+  .setup,
+  .sheet,
+  footer {
+    display: none;
+  }
+
+  .top {
+    padding: 0 0 2mm;
+    border-bottom: 1px solid #000;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .bill {
+    border: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .bill-scroll {
+    overflow: visible;
+  }
+
+  .bill table {
+    width: 100%;
+  }
+
+  .bill tr {
+    break-inside: avoid;
+  }
+
+  .bill .day {
+    width: auto;
+  }
+}
