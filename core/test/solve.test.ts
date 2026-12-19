@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EXAMPLES, apply, check, factsOf, keyOf, plainCount, reaches, solve, whoHas, type Result } from '../src/index.ts'
+import { EXAMPLES, apply, check, factsOf, keyOf, measure, plainCount, reaches, solve, whoHas, type Result } from '../src/index.ts'
 import { Model } from '../src/model.ts'
 import { numbers, small } from './small.ts'
 
@@ -12,6 +12,22 @@ it('does not offer a change when a smaller one it contains is enough', () => {
   expect(reaches([max(56), off], [max(48), off])).toBe(false)
   expect(reaches([max(48)], [{ k: 'max', person: 1, from: 40, to: 56 }])).toBe(false)
   expect(reaches([{ k: 'away', person: 1, day: 2 }], [{ k: 'away', person: 1, day: 3 }])).toBe(false)
+})
+
+it('measures a finished rota as the solver does, and refuses one that breaks a rule', () => {
+  const plan = EXAMPLES.find((e) => e.id === 'cafe')!.plan
+  const r = solve(plan, () => {}, FAST)
+  if (r.kind !== 'rota') throw new Error(r.kind)
+  const m = measure(plan, r.rota)!
+  expect(m.rota).toBe(r.rota)
+  expect(m.quality.nights).toBeNull()
+  const worked = r.rota.map((row) => [5, 12].filter((d) => row[d] !== null || row[d + 1] !== null).length)
+  const total = worked.reduce((a, b) => a + b, 0)
+  const hours = plan.people.reduce((n, p) => n + p.maxHours, 0)
+  const furthest = Math.max(...worked.map((n, i) => Math.abs(n - (total * plan.people[i]!.maxHours) / hours)))
+  expect(r.quality.weekends).toBeCloseTo(furthest, 9)
+  expect(m.quality.weekends).toBeCloseTo(furthest, 9)
+  expect(measure(plan, r.rota.map((row) => row.map(() => null)))).toBeNull()
 })
 
 it('says who has the skill that a clash is about', () => {

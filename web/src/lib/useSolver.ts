@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { DEFAULT_LIMITS, type Plan, type Result, type Rota } from '@stint/core'
+import { DEFAULT_LIMITS, measure, type Plan, type Result, type Rota } from '@stint/core'
 import type { Ask } from '../worker.ts'
 
 export interface Solved {
@@ -12,12 +12,21 @@ export interface Solved {
 
 const PAUSE = 350
 
-/** Solves the plan in a worker shortly after it stops changing. A new plan ends the work on the old one. */
-export function useSolver(plan: Plan, patience: number, previous: { current: Rota | undefined }): Solved & { stop: () => void } {
+/**
+ * Solves the plan in a worker shortly after it stops changing. A new plan ends the work on the old one.
+ * A rota that came with the plan is shown as it is, if it keeps the rules.
+ */
+export function useSolver(plan: Plan, kept: Rota | null, patience: number, previous: { current: Rota | undefined }): Solved & { stop: () => void } {
   const [state, setState] = useState<Solved>({ result: null, plan: null, busy: true, failed: '' })
   const end = useRef(() => {})
 
   useEffect(() => {
+    const result = kept && measure(plan, kept)
+    if (result) {
+      previous.current = result.rota
+      setState({ result, plan, busy: false, failed: '' })
+      return
+    }
     setState((s) => ({ ...s, busy: true, failed: '' }))
     let worker: Worker | null = null
     const timer = setTimeout(() => {
@@ -41,7 +50,7 @@ export function useSolver(plan: Plan, patience: number, previous: { current: Rot
       worker?.terminate()
     }
     return () => end.current()
-  }, [plan, patience, previous])
+  }, [plan, kept, patience, previous])
 
   return {
     ...state,

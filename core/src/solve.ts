@@ -256,9 +256,10 @@ function even(q: Question, found: (l: Lit) => boolean, stop: () => boolean, repo
   const quality: Quality = { wishes: 0, wishesLeast: true, nights: null, weekends: null, settled: true }
   const show = (): Result => {
     const rota = model.rota(best)
-    const broken = check(plan, rota)
-    if (broken.length) throw new Error(`The rota breaks a rule, so it is not shown: ${broken[0]}`)
-    return { kind: 'rota', rota, quality: { ...quality } }
+    // The figures come from the finished rota and not from the aims, which were set for an earlier one.
+    const measured = measure(plan, rota)
+    if (!measured) throw new Error(`The rota breaks a rule, so it is not shown: ${check(plan, rota)[0]}`)
+    return { ...measured, quality: { ...measured.quality, wishesLeast: quality.wishesLeast, settled: quality.settled } }
   }
   const tighten = (more: Lit[]): 'yes' | 'no' | 'late' => {
     const r = solver.solve([...keep, ...more], stop)
@@ -320,6 +321,29 @@ function even(q: Question, found: (l: Lit) => boolean, stop: () => boolean, repo
     report(show())
   }
   return show()
+}
+
+/**
+ * A finished rota as it stands, when it still keeps every rule of the plan. A rota that was sent or saved is shown
+ * this way: solving again could hand the reader a different one that is just as good.
+ */
+export function measure(plan: Plan, rota: Rota): Extract<Result, { kind: 'rota' }> | null {
+  if (check(plan, rota).length) return null
+  const weight = plan.people.map((p) => p.maxHours)
+  const count = (of: (row: (number | null)[]) => number) => unevenness(rota.map(of), weight)
+  const wishes = plan.people.reduce((n, p, i) => n + p.wishes.filter((d) => d < daysOf(plan) && !p.away.includes(d) && rota[i]![d] !== null).length, 0)
+  const weeks = Array.from({ length: plan.weeks }, (_, w) => w * 7)
+  return {
+    kind: 'rota',
+    rota,
+    quality: {
+      wishes,
+      wishesLeast: wishes === 0,
+      nights: plan.shifts.some((s) => s.night) ? count((row) => row.filter((s) => s !== null && plan.shifts[s]!.night).length) : null,
+      weekends: count((row) => weeks.filter((m) => row[m + 5] !== null || row[m + 6] !== null).length),
+      settled: true,
+    },
+  }
 }
 
 export const shareOf = (total: number, weight: number[]): number[] => {

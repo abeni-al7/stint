@@ -1,6 +1,6 @@
 import { ChevronDown, Download, FolderOpen, Link2, Printer, Undo2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { EXAMPLES, fromFragment, readShared, toCsv, toFragment, type Plan, type Remedy, type Rota } from '@stint/core'
+import { EXAMPLES, fromFragment, readShared, toCsv, toFragment, type Plan, type Remedy, type Rota, type Shared } from '@stint/core'
 import { Bill } from './components/Bill.tsx'
 import { TextInput } from './components/NumberInput.tsx'
 import { Setup } from './components/Setup.tsx'
@@ -12,7 +12,7 @@ import { useSolver } from './lib/useSolver.ts'
 
 const HISTORY = 50
 
-function start(): { plan: Plan; rota: Rota | null } {
+function start(): Shared {
   const asked = new URLSearchParams(location.search).get('e')
   const example = EXAMPLES.find((e) => e.id === asked)
   if (example) return { plan: example.plan, rota: null }
@@ -21,40 +21,36 @@ function start(): { plan: Plan; rota: Rota | null } {
 
 export function App() {
   const [first] = useState(start)
-  const [plan, setPlan] = useState(first.plan)
-  const [past, setPast] = useState<Plan[]>([])
+  // The rota here is one that came with the plan. A plan that was just edited has none until it is solved.
+  const [{ plan, rota: kept }, setCurrent] = useState(first)
+  const [past, setPast] = useState<Shared[]>([])
   const [patience, setPatience] = useState(1)
   const [menu, setMenu] = useState(false)
   const [note, setNote] = useState('')
   const previous = useRef<Rota | undefined>(first.rota ?? undefined)
   const file = useRef<HTMLInputElement>(null)
   const { copied, copy } = useCopied()
-  const solved = useSolver(plan, patience, previous)
+  const solved = useSolver(plan, kept, patience, previous)
 
-  const change = useCallback((next: Plan) => {
-    setPlan((now) => {
-      setPast((p) => [...p, now].slice(-HISTORY))
-      return next
-    })
+  const shown = useRef<Shared>(first)
+
+  const show = useCallback((next: Shared) => {
+    const now = shown.current
+    setPast((p) => [...p, now].slice(-HISTORY))
+    setCurrent(next)
     setPatience(1)
     setNote('')
   }, [])
-  const open = useCallback(
-    (next: Plan, rota: Rota | null) => {
-      previous.current = rota ?? undefined
-      change(next)
-    },
-    [change],
-  )
+  const change = useCallback((next: Plan) => show({ plan: next, rota: null }), [show])
 
   useEffect(() => {
     if (!location.hash.startsWith('#r=')) return
     void fromFragment(location.hash).then((s) => {
       history.replaceState(null, '', location.pathname)
-      if (s) open(s.plan, s.rota)
+      if (s) show(s)
       else setNote('This link could not be read. It may have been cut short when it was copied.')
     })
-  }, [open])
+  }, [show])
 
   const { result } = solved
   // A row or a column may have gone since the last answer, so the old rota is shown only while it still fits.
@@ -64,6 +60,7 @@ export function App() {
   const marks = useMemo(() => (same && result?.kind === 'clash' ? marksOf(plan, result.facts, result.count) : null), [plan, same, result])
 
   useEffect(() => {
+    shown.current = { plan, rota: same ? rota : null }
     if (same && !solved.busy) save({ plan, rota })
   }, [plan, rota, same, solved.busy])
 
@@ -71,10 +68,12 @@ export function App() {
     const last = past.at(-1)
     if (!last) return
     setPast(past.slice(0, -1))
-    setPlan(last)
+    setCurrent(last)
+    setPatience(1)
   }
   const use = (r: Remedy) => {
-    open(r.plan, r.rota)
+    previous.current = r.rota
+    change(r.plan)
     document.getElementById('verdict-h')?.scrollIntoView({ block: 'center' })
   }
   const share = async () => {
@@ -90,7 +89,7 @@ export function App() {
     if (!f) return
     if (f.size > 400_000) return setNote('That file is too large to be a plan.')
     const { shared, error } = readShared(await f.text())
-    if (shared) open(shared.plan, shared.rota)
+    if (shared) show(shared)
     else setNote(error)
   }
 
@@ -129,7 +128,8 @@ export function App() {
                       type="button"
                       onClick={() => {
                         setMenu(false)
-                        open(e.plan, null)
+                        previous.current = undefined
+                        change(e.plan)
                       }}
                     >
                       <strong>{e.title}</strong>
