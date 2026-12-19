@@ -32,7 +32,7 @@ export function factText(p: Plan, f: Fact): string {
     case 'cap':
       return f.count === 0 ? `${shift} is not needed on ${dayName(p, f.day)}` : `${shift} on ${dayName(p, f.day)} has room for only ${f.count}`
     case 'skill':
-      return `${shift} on ${dayName(p, f.day)} needs ${f.count} with ${f.skill}`
+      return `${shift} on ${dayName(p, f.day)} needs ${plural(f.count, 'person', 'people')} (${f.skill})`
     case 'max':
       return `${name} works at most ${hours(f.hours)} in ${weekOf(p, f.week)}`
     case 'min':
@@ -56,7 +56,7 @@ export function factText(p: Plan, f: Fact): string {
 export function countText(p: Plan, c: Count): string {
   const { group: g } = c
   const what =
-    g.k === 'all' ? 'The cover' : g.k === 'nights' ? 'The nights' : g.k === 'weekends' ? (c.to - c.from === 7 ? 'The weekend' : 'The weekends') : g.k === 'shift' ? `${p.shifts[g.shift]!.name}` : `The places for ${g.skill}`
+    g.k === 'all' ? 'The cover' : g.k === 'nights' ? 'The nights' : g.k === 'weekends' ? (c.to - c.from === 7 ? 'The weekend' : 'The weekends') : g.k === 'shift' ? `${p.shifts[g.shift]!.name}` : `The places that need a ${g.skill}`
   const one = g.k === 'all' || g.k === 'shift' || (g.k === 'weekends' && c.to - c.from === 7)
   return `${what} from ${dayName(p, c.from)} to ${dayName(p, c.to - 1)} ${one ? 'needs' : 'need'} ${plural(c.needed, 'shift')} filled. Within their limits, everyone together can work ${c.possible}.`
 }
@@ -75,7 +75,7 @@ export function editText(p: Plan, e: Edit): string {
     case 'cover':
       return `Have ${e.to} on ${shift} on ${dayName(p, e.day)}, not ${e.from}`
     case 'skill':
-      return e.to === 0 ? `Run ${shift} on ${dayName(p, e.day)} without ${e.skill}` : `Accept ${e.to} with ${e.skill} on ${shift} on ${dayName(p, e.day)}, not ${e.from}`
+      return e.to === 0 ? `Run ${shift} on ${dayName(p, e.day)} with no ${e.skill}` : `Accept ${e.to} (${e.skill}) on ${shift} on ${dayName(p, e.day)}, not ${e.from}`
     case 'max':
       return `Let ${name} work up to ${hours(e.to)} a week, not ${e.from}`
     case 'min':
@@ -93,7 +93,7 @@ export function editText(p: Plan, e: Edit): string {
       if (e.rule === 'weekendsOff') return e.to === 0 ? 'Let everyone work every weekend' : `Give everyone ${RULE.weekendsOff(e.to)}, not ${e.from}`
       return `Allow everyone ${RULE[e.rule](e.to)}, not ${e.from}`
     case 'hire':
-      return `Add a person for ${hours(e.hours)} a week${e.skills.length ? ` with ${e.skills.join(' and ')}` : ''}`
+      return `Add a person${e.skills.length ? ` (${e.skills.join(', ')})` : ''} for ${hours(e.hours)} a week`
   }
 }
 
@@ -102,10 +102,31 @@ export function editsText(p: Plan, edits: readonly Edit[]): string {
   const hires = edits.filter((e) => e.k === 'hire')
   if (hires.length > 1 && hires.length === edits.length) {
     const h = hires[0]!
-    return `Add ${hires.length} people for ${hours(h.hours)} a week each${h.skills.length ? ` with ${h.skills.join(' and ')}` : ''}`
+    return `Add ${hires.length} people${h.skills.length ? ` (${h.skills.join(', ')})` : ''} for ${hours(h.hours)} a week each`
   }
   return edits.map((e, i) => (i ? editText(p, e).replace(/^./, (c) => c.toLowerCase()) : editText(p, e))).join(', and ')
 }
 
 /** How many people a day needs in all, for the grid's foot. */
 export const neededOn = (p: Plan, day: number) => p.shifts.reduce((n, _, s) => n + needOn(p, day, s).count, 0)
+
+/** The shortest letters that tell the shifts apart. */
+export function shiftCodes(p: Plan): string[] {
+  const names = p.shifts.map((s) => s.name.trim().toUpperCase())
+  return names.map((n, i) => {
+    for (let k = 1; k <= 3; k++) if (!names.some((m, j) => j !== i && m.slice(0, k) === n.slice(0, k))) return n.slice(0, k)
+    return `${n.slice(0, 1)}${i + 1}`
+  })
+}
+
+const list = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`)
+
+/** Who could fill the skilled places in a clash. */
+export function whoHas(p: Plan, facts: readonly Fact[]): string[] {
+  const skills = [...new Set(facts.flatMap((f) => (f.k === 'skill' ? [f.skill] : [])))]
+  return skills.map((skill) => {
+    const names = p.people.filter((x) => x.skills.includes(skill)).map((x) => x.name)
+    if (names.length < 2) return names.length ? `Only ${names[0]} has the skill "${skill}".` : `Nobody has the skill "${skill}".`
+    return `Only ${list(names)} have the skill "${skill}".`
+  })
+}

@@ -1,9 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { EXAMPLES, apply, check, factsOf, keyOf, plainCount, solve, type Result } from '../src/index.ts'
+import { EXAMPLES, apply, check, factsOf, keyOf, plainCount, reaches, solve, whoHas, type Result } from '../src/index.ts'
 import { Model } from '../src/model.ts'
 import { numbers, small } from './small.ts'
 
 const FAST = { answer: 5000, even: 400, remedies: 0 }
+
+it('does not offer a change when a smaller one it contains is enough', () => {
+  const max = (to: number) => ({ k: 'max-all' as const, from: 40, to })
+  const off = { k: 'rule-all' as const, rule: 'weekendsOff' as const, from: 1, to: 0 }
+  expect(reaches([max(48), off], [off, max(56)])).toBe(true)
+  expect(reaches([max(56), off], [max(48), off])).toBe(false)
+  expect(reaches([max(48)], [{ k: 'max', person: 1, from: 40, to: 56 }])).toBe(false)
+  expect(reaches([{ k: 'away', person: 1, day: 2 }], [{ k: 'away', person: 1, day: 3 }])).toBe(false)
+})
+
+it('says who has the skill that a clash is about', () => {
+  const plan = { ...EXAMPLES[0]!.plan, people: EXAMPLES[0]!.plan.people.slice(4, 7) }
+  const needs = factsOf(plan).filter((f) => f.k === 'skill')
+  expect(whoHas(plan, needs)).toEqual(['Only Edwin has the skill "charge nurse".'])
+  expect(whoHas({ ...plan, people: plan.people.slice(1) }, needs)).toEqual(['Nobody has the skill "charge nurse".'])
+  expect(whoHas(plan, [])).toEqual([])
+})
 
 describe('solving', () => {
   it('names a clash that really clashes, with nothing to spare', () => {

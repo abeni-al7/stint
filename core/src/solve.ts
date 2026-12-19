@@ -170,7 +170,8 @@ export function solve(plan: Plan, report: Progress = () => {}, limits: Limits = 
   if (first.kind === 'unknown') return first
   if (first.kind === 'sat') return even(q, first.model, until(limits.even), report)
 
-  const { clash } = first
+  const order = new Map(q.all.map((f, i) => [f, i]))
+  const clash = { ...first.clash, facts: first.clash.facts.slice().sort((a, b) => order.get(a)! - order.get(b)!) }
   const found: Result = { kind: 'clash', ...clash, remedies: [], complete: false }
   report(found)
   const stop = until(limits.remedies)
@@ -199,6 +200,7 @@ export function solve(plan: Plan, report: Progress = () => {}, limits: Limits = 
     const pairs = new Set<string>()
     const kinds = new Map<string, number>()
     for (const first of tried) {
+      if (stop()) complete = false
       if (stop() || pairs.size >= PAIRS) break
       const kind = first[0]!.k
       if (first.length > 1 || kind === 'hire' || (kinds.get(kind) ?? 0) >= 2) continue
@@ -209,6 +211,7 @@ export function solve(plan: Plan, report: Progress = () => {}, limits: Limits = 
         const second = options[0]!
         const id = [...first, ...second].map((e) => JSON.stringify(e)).sort().join()
         if (stop() || pairs.size >= PAIRS) break
+        if (remedies.some((r) => reaches(r.changes, [...first, ...second]))) continue
         if (second.length > 1 || second[0]!.k === 'hire' || pairs.has(id)) continue
         const both = apply(changed, second)
         const rota = quick(both, until(QUICK))
@@ -225,6 +228,14 @@ export function solve(plan: Plan, report: Progress = () => {}, limits: Limits = 
 
 const QUICK = 1500
 const PAIRS = 4
+
+const size = (e: Edit) => ('to' in e && 'from' in e && typeof e.to === 'number' && typeof e.from === 'number' ? Math.abs(e.to - e.from) : 0)
+const aim = (e: Edit) => JSON.stringify({ ...e, from: 0, to: 0 })
+
+/** Whether the larger set changes everything the smaller one does, by as much or more. Then it is not worth offering. */
+export function reaches(smaller: Edit[], larger: Edit[]): boolean {
+  return smaller.every((a) => larger.some((b) => aim(a) === aim(b) && size(a) <= size(b)))
+}
 
 /** A checked rota for a plan, or null when there is none or it was not found in time. */
 function quick(plan: Plan, stop: () => boolean): Rota | null {
