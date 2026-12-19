@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest'
+import { EXAMPLES, apply, check, factsOf, keyOf, plainCount, solve, type Result } from '../src/index.ts'
+import { Model } from '../src/model.ts'
+import { numbers, small } from './small.ts'
+
+const FAST = { answer: 5000, even: 400, remedies: 0 }
+
+describe('solving', () => {
+  it('names a clash that really clashes, with nothing to spare', () => {
+    const next = numbers(31)
+    let checked = 0
+    for (let i = 0; i < 200 && checked < 40; i++) {
+      const p = small(next)
+      const r = solve(p, () => {}, FAST)
+      if (r.kind !== 'clash' || !r.minimal) continue
+      checked++
+      const m = new Model(p)
+      const named = new Set(r.facts.map(keyOf))
+      const switches = [...m.facts].filter(([, f]) => named.has(keyOf(f))).map(([l]) => l)
+      expect(m.solver.solve(switches).kind).toBe('unsat')
+      for (const l of switches) expect(m.solver.solve(switches.filter((x) => x !== l)).kind).toBe('sat')
+    }
+    expect(checked).toBe(40)
+  })
+
+  it('never counts a shortage in a plan that is possible', () => {
+    const next = numbers(77)
+    let short = 0
+    for (let i = 0; i < 300; i++) {
+      const p = small(next)
+      if (!plainCount(p, factsOf(p))) continue
+      short++
+      expect(new Model(p).solver.solve(new Model(p).switches).kind).toBe('unsat')
+    }
+    expect(short).toBeGreaterThan(20)
+  })
+})
+
+describe('the checker', () => {
+  it('notices when any cell of a good rota is changed', () => {
+    const p = EXAMPLES.find((e) => e.id === 'cafe')!.plan
+    const r = solve(p, () => {}, FAST) as Extract<Result, { kind: 'rota' }>
+    expect(check(p, r.rota)).toEqual([])
+    r.rota.forEach((row, i) => row.forEach((s, d) => {
+      const other = r.rota.map((x) => x.slice())
+      other[i]![d] = s === null ? 0 : null
+      expect(check(p, other).length).toBeGreaterThan(0)
+    }))
+  })
+})
+
+describe('the examples', () => {
+  const run = (id: string) => solve(EXAMPLES.find((e) => e.id === id)!.plan)
+
+  it('explains Christmas on the ward and offers changes that work', () => {
+    const r = run('ward')
+    expect(r.kind).toBe('clash')
+    if (r.kind !== 'clash') return
+    expect(r.minimal).toBe(true)
+    expect(r.facts.length).toBeLessThan(8)
+    expect(r.remedies.length).toBeGreaterThan(1)
+    for (const x of r.remedies) {
+      expect(check(x.plan, x.rota)).toEqual([])
+      expect(apply(EXAMPLES[0]!.plan, x.changes)).toEqual(x.plan)
+    }
+  })
+
+  it('fills the cafe', () => {
+    const r = run('cafe')
+    expect(r.kind === 'rota' && r.quality.wishes).toBe(0)
+  })
+
+  it('counts the support desk short', () => {
+    const r = run('support')
+    expect(r.kind === 'clash' && r.count && r.count.needed > r.count.possible).toBe(true)
+  })
+})
